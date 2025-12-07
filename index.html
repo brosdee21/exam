@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAFDAC Pre-Retirement Exam</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 100%;
+            padding: 40px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 20px;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input[type="text"],
+        input[type="email"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .question-container {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .question-number {
+            color: #667eea;
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            color: #333;
+            font-size: 16px;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .option input[type="radio"] {
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .option label {
+            cursor: pointer;
+            margin: 0;
+            font-weight: 400;
+            flex: 1;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 8px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            transition: width 0.3s;
+            width: 0%;
+        }
+
+        .result-container {
+            text-align: center;
+        }
+
+        .score-display {
+            font-size: 72px;
+            font-weight: 700;
+            color: #667eea;
+            margin: 20px 0;
+        }
+
+        .score-text {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .grade {
+            font-size: 36px;
+            font-weight: 700;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .grade.excellent {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .grade.good {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .grade.fair {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .grade.poor {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .timer {
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: #f0f4ff;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Authentication Page -->
+        <div id="authPage">
+            <div class="header">
+                <h1>🎓 NAFDAC Pre-Retirement Exam</h1>
+                <p>Please enter your details to begin the examination</p>
+            </div>
+            <div class="form-group">
+                <label for="fullName">Full Name *</label>
+                <input type="text" id="fullName" placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" placeholder="Enter your email address">
+            </div>
+            <button type="button" class="btn" id="startExamBtn">Start Exam</button>
+        </div>
+
+        <!-- Exam Page -->
+        <div id="examPage" class="hidden">
+            <div class="header">
+                <h1>📝 Pre-Retirement Exam</h1>
+                <p id="candidateInfo"></p>
+            </div>
+            <div class="timer" id="timer">Time: 00:00</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div id="questionsContainer"></div>
+            <button class="btn" id="submitBtn">Submit Exam</button>
+        </div>
+
+        <!-- Results Page -->
+        <div id="resultsPage" class="hidden">
+            <div class="header">
+                <h1>🎉 Exam Results</h1>
+            </div>
+            <div class="result-container">
+                <div class="score-text">Your Score</div>
+                <div class="score-display" id="scoreDisplay">0/20</div>
+                <div class="grade" id="gradeDisplay"></div>
+                <p id="resultMessage"></p>
+                <div class="btn-group">
+                    <button class="btn" id="downloadBtn">📥 Download Results</button>
+                    <button class="btn btn-secondary" id="retakeBtn">🔄 Retake Exam</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "What is the statutory retirement age for federal civil servants in Nigeria?",
+                options: ["55 years or 30 years of service", "60 years or 35 years of service", "65 years or 40 years of service", "62 years or 33 years of service"],
+                correct: 1
+            },
+            {
+                question: "Which of the following is NOT a challenge of retirement mentioned in the lecture?",
+                options: ["Maintenance of income flow", "Changes in technology", "Personal health issues", "Guaranteed salary increase"],
+                correct: 3
+            },
+            {
+                question: "Retirement is often mistaken as:",
+                options: ["A grand beginning", "A permanent vacation", "A financial burden", "A compulsory punishment"],
+                correct: 0
+            },
+            {
+                question: "The three R's of retirement psychology are:",
+                options: ["Rest, Relax, Rejoice", "Rediscover, Relearn, Relive", "Reduce, Reuse, Recycle", "Retire, Rest, Recover"],
+                correct: 1
+            },
+            {
+                question: "Positive-pull reasons to retire include all EXCEPT:",
+                options: ["Traveling", "Spending time with family", "Pursuing hobbies", "Losing self-esteem"],
+                correct: 3
+            },
+            {
+                question: "Which of the following is a useful tip for preparing for retirement?",
+                options: ["Rely solely on children's support", "Start a hobby early", "Avoid saving money", "Ignore investment opportunities"],
+                correct: 1
+            },
+            {
+                question: "According to the lecture, what is a BIG risk in retirement planning?",
+                options: ["Investing in property", "Banking on children's support", "Joining cooperative societies", "Diversifying investments"],
+                correct: 1
+            },
+            {
+                question: "Which biblical reference was used to warn against idleness?",
+                options: ["Book of Psalms", "Book of Proverbs", "Book of Genesis", "Book of Ecclesiastes"],
+                correct: 1
+            },
+            {
+                question: "Which of the following is NOT a type of retirement in Nigeria?",
+                options: ["Compulsory retirement", "Voluntary retirement", "Medical retirement", "Educational retirement"],
+                correct: 3
+            },
+            {
+                question: "Compulsory retirement in Nigeria occurs when:",
+                options: ["An employee decides to retire early", "An employee reaches 60 years or 35 years of service", "An employee is dismissed for misconduct", "An employee relocates abroad"],
+                correct: 1
+            },
+            {
+                question: "Retirement planning is defined as:",
+                options: ["Identifying retirement income goals and steps to achieve them", "Spending all savings before retirement", "Avoiding pension contributions", "Relying on family support"],
+                correct: 0
+            },
+            {
+                question: "When is the best time to begin planning for retirement?",
+                options: ["At age 50", "At age 40", "Right now", "After retirement"],
+                correct: 2
+            },
+            {
+                question: "Which of the following is NOT a retirement planning mistake?",
+                options: ["Underestimating inflation", "Overestimating investment return", "Assuming retirement is far away", "Diversifying investments"],
+                correct: 3
+            },
+            {
+                question: "Which of the following is a financial question to ask yourself about retirement?",
+                options: ["How much money will I need to retire comfortably?", "Who will be my friends in retirement?", "What hobbies will I pursue?", "Where will I volunteer?"],
+                correct: 0
+            },
+            {
+                question: "Diversification in retirement planning means:",
+                options: ["Putting all money in one investment", "Spreading investments across different asset classes", "Avoiding investments altogether", "Relying only on pension funds"],
+                correct: 1
+            },
+            {
+                question: "Personal financial planning involves asking which of the following questions?",
+                options: ["Where am I now financially?", "Who will I depend on?", "What hobbies should I pursue?", "When will I retire?"],
+                correct: 0
+            },
+            {
+                question: "Which of the following is NOT a reason for personal financial planning?",
+                options: ["Control of financial future", "Monitoring financial condition", "Making rational decisions", "Ignoring financial opportunities"],
+                correct: 3
+            },
+            {
+                question: "Which habit guarantees success in personal financial planning?",
+                options: ["Habitually saving and investing", "Spending without tracking", "Avoiding financial self-assessment", "Depending on luck"],
+                correct: 0
+            },
+            {
+                question: "The main goal of personal financial planning is:",
+                options: ["To meet life goals through controlled income, expenses, and investments", "To spend all income immediately", "To avoid budgeting", "To rely on children's support"],
+                correct: 0
+            },
+            {
+                question: "Which of the following is a focus area of strategic personal income planning?",
+                options: ["Retirement and financial planning", "Ignoring investments", "Spending extravagantly", "Avoiding insurance"],
+                correct: 0
+            }
+        ];
+
+        let userAnswers = {};
+        let userData = {};
+        let startTime;
+        let timerInterval;
+
+        // Start Exam Button
+        document.getElementById('startExamBtn').addEventListener('click', function() {
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            
+            if (!fullName) {
+                alert('Please enter your full name');
+                return;
+            }
+            
+            if (!email) {
+                alert('Please enter your email address');
+                return;
+            }
+            
+            // Simple email validation
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+                alert('Please enter a valid email address');
+                return;
+            }
+            
+            userData.name = fullName;
+            userData.email = email;
+            
+            document.getElementById('authPage').classList.add('hidden');
+            document.getElementById('examPage').classList.remove('hidden');
+            document.getElementById('candidateInfo').textContent = 'Candidate: ' + userData.name;
+            
+            loadQuestions();
+            startTimer();
+        });
+
+        function loadQuestions() {
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = '';
+
+            questions.forEach(function(q, index) {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question-container';
+                
+                let optionsHTML = '';
+                q.options.forEach(function(option, optIndex) {
+                    optionsHTML += `
+                        <div class="option">
+                            <input type="radio" name="q${index}" id="q${index}_${optIndex}" value="${optIndex}">
+                            <label for="q${index}_${optIndex}">${String.fromCharCode(65 + optIndex)}. ${option}</label>
+                        </div>
+                    `;
+                });
+                
+                questionDiv.innerHTML = `
+                    <div class="question-number">Question ${index + 1} of ${questions.length}</div>
+                    <div class="question-text">${q.question}</div>
+                    <div class="options">
+                        ${optionsHTML}
+                    </div>
+                `;
+                container.appendChild(questionDiv);
+            });
+
+            // Add event listeners to track answers and update progress
+            const radios = document.querySelectorAll('input[type="radio"]');
+            radios.forEach(function(radio) {
+                radio.addEventListener('change', function(e) {
+                    const questionIndex = e.target.name.substring(1);
+                    userAnswers[questionIndex] = parseInt(e.target.value);
+                    updateProgress();
+                });
+            });
+        }
+
+        function updateProgress() {
+            const answered = Object.keys(userAnswers).length;
+            const progress = (answered / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function startTimer() {
+            startTime = Date.now();
+            timerInterval = setInterval(function() {
+                const elapsed = Math.floor((Date.now() - startTime) / 1000);
+                const minutes = Math.floor(elapsed / 60);
+                const seconds = elapsed % 60;
+                document.getElementById('timer').textContent = 
+                    'Time: ' + String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0');
+            }, 1000);
+        }
+
+        document.getElementById('submitBtn').addEventListener('click', function() {
+            if (Object.keys(userAnswers).length < questions.length) {
+                if (!confirm('You have not answered all questions. Do you want to submit anyway?')) {
+                    return;
+                }
+            }
+            
+            clearInterval(timerInterval);
+            calculateResults();
+        });
+
+        function calculateResults() {
+            let score = 0;
+            questions.forEach(function(q, index) {
+                if (userAnswers[index] === q.correct) {
+                    score++;
+                }
+            });
+
+            userData.score = score;
+            userData.totalQuestions = questions.length;
+            userData.percentage = ((score / questions.length) * 100).toFixed(1);
+            userData.timeTaken = document.getElementById('timer').textContent;
+            userData.date = new Date().toLocaleString();
+
+            showResults();
+        }
+
+        function showResults() {
+            document.getElementById('examPage').classList.add('hidden');
+            document.getElementById('resultsPage').classList.remove('hidden');
+
+            document.getElementById('scoreDisplay').textContent = 
+                userData.score + '/' + userData.totalQuestions;
+
+            const percentage = parseFloat(userData.percentage);
+            let grade, gradeClass, message;
+
+            if (percentage >= 80) {
+                grade = 'Excellent!';
+                gradeClass = 'excellent';
+                message = 'Outstanding performance! You have demonstrated excellent understanding of pre-retirement concepts.';
+            } else if (percentage >= 70) {
+                grade = 'Good';
+                gradeClass = 'good';
+                message = 'Well done! You have a good grasp of the retirement planning material.';
+            } else if (percentage >= 60) {
+                grade = 'Fair';
+                gradeClass = 'fair';
+                message = 'Fair performance. Consider reviewing the material for better understanding.';
+            } else {
+                grade = 'Needs Improvement';
+                gradeClass = 'poor';
+                message = 'Please review the course material and retake the exam to improve your score.';
+            }
+
+            const gradeDisplay = document.getElementById('gradeDisplay');
+            gradeDisplay.textContent = grade + ' (' + userData.percentage + '%)';
+            gradeDisplay.className = 'grade ' + gradeClass;
+            document.getElementById('resultMessage').textContent = message;
+        }
+
+        document.getElementById('downloadBtn').addEventListener('click', function() {
+            let detailedAnswers = '';
+            questions.forEach(function(q, index) {
+                const userAnswer = userAnswers[index];
+                const isCorrect = userAnswer === q.correct;
+                detailedAnswers += '\nQuestion ' + (index + 1) + ': ' + q.question + '\n';
+                detailedAnswers += 'Your Answer: ' + (userAnswer !== undefined ? q.options[userAnswer] : 'Not answered') + '\n';
+                detailedAnswers += 'Correct Answer: ' + q.options[q.correct] + '\n';
+                detailedAnswers += 'Status: ' + (isCorrect ? '✓ Correct' : '✗ Incorrect') + '\n';
+            });
+
+            const resultText = 
+'NAFDAC PRE-RETIREMENT EXAM RESULTS\n' +
+'==================================================\n\n' +
+'Candidate Information:\n' +
+'Name: ' + userData.name + '\n' +
+'Email: ' + userData.email + '\n' +
+'Date: ' + userData.date + '\n' +
+'Time Taken: ' + userData.timeTaken + '\n\n' +
+'Exam Results:\n' +
+'Score: ' + userData.score + ' out of ' + userData.totalQuestions + '\n' +
+'Percentage: ' + userData.percentage + '%\n\n' +
+'Detailed Answers:' +
+detailedAnswers + '\n' +
+'==================================================\n' +
+'Generated by NAFDAC Pre-Retirement Exam System';
+
+            const blob = new Blob([resultText], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'NAFDAC_Exam_Results_' + userData.name.replace(/\s+/g, '_') + '.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+
+        document.getElementById('retakeBtn').addEventListener('click', function() {
+            userAnswers = {};
+            userData = {};
+            document.getElementById('resultsPage').classList.add('hidden');
+            document.getElementById('authPage').classList.remove('hidden');
+            document.getElementById('fullName').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('progressFill').style.width = '0%';
+        });
+    </script>
+</body>
+</html>

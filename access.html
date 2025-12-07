@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAFDAC Pre-Retirement Course Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* Authentication Page Styles */
+        .auth-section {
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .auth-section h2 {
+            font-size: 32px;
+            color: #1f2937;
+            margin-bottom: 15px;
+        }
+
+        .auth-section .subtitle {
+            font-size: 16px;
+            color: #6b7280;
+            margin-bottom: 40px;
+        }
+
+        .auth-form {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: #9ca3af;
+        }
+
+        .auth-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s ease;
+            margin-top: 10px;
+        }
+
+        .auth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .auth-btn:active {
+            transform: translateY(0);
+        }
+
+        .user-info {
+            background: #f0f4ff;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-info-text {
+            font-size: 14px;
+            color: #374151;
+        }
+
+        .user-info-text strong {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .logout-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: #dc2626;
+        }
+
+        .quiz-content {
+            padding: 40px;
+            display: none;
+        }
+
+        .quiz-content.show {
+            display: block;
+        }
+
+        .lecture-section {
+            margin-bottom: 40px;
+        }
+
+        .lecture-title {
+            background: #f0f4ff;
+            padding: 15px 20px;
+            border-left: 5px solid #667eea;
+            margin-bottom: 25px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .question {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f9fafb;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .question-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .option input[type="radio"] {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            font-size: 15px;
+            color: #374151;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto;
+            transition: transform 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .results {
+            display: none;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .results.show {
+            display: block;
+        }
+
+        .score-display {
+            font-size: 48px;
+            font-weight: 700;
+            color: #667eea;
+            margin: 20px 0;
+        }
+
+        .score-message {
+            font-size: 24px;
+            color: #374151;
+            margin-bottom: 30px;
+        }
+
+        .download-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .download-btn:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+
+        .retry-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .retry-btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .error-message {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            text-align: left;
+            border-left: 4px solid #ef4444;
+        }
+
+        @media (max-width: 768px) {
+            .auth-section {
+                padding: 40px 20px;
+            }
+
+            .auth-section h2 {
+                font-size: 26px;
+            }
+
+            .quiz-content {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .question-text {
+                font-size: 15px;
+            }
+
+            .submit-btn, .download-btn, .retry-btn, .auth-btn {
+                padding: 12px 30px;
+                font-size: 16px;
+            }
+
+            .user-info {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 NAFDAC Pre-Retirement Course Quiz</h1>
+            <p>Test your knowledge on retirement planning and financial preparation</p>
+        </div>
+
+        <!-- Authentication Section -->
+        <div id="auth-section" class="auth-section">
+            <h2>Welcome! 👋</h2>
+            <p class="subtitle">Please enter your details to begin the quiz</p>
+            
+            <form id="auth-form" class="auth-form">
+                <div class="form-group">
+                    <label for="user-name">Full Name *</label>
+                    <input type="text" id="user-name" name="name" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="user-email">Email Address *</label>
+                    <input type="email" id="user-email" name="email" placeholder="Enter your email address" required>
+                </div>
+                
+                <div id="error-container"></div>
+                
+                <a href="./index.html"><button type="submit" class="auth-btn">Start Quiz 🚀</button></a>
+            </form>
+        </div>
+
+        <!-- Quiz Section -->
+        <div id="quiz-section" class="quiz-content">
+            <div class="user-info">
+                <div class="user-info-text">
+                    <strong id="display-name"></strong> (<span id="display-email"></span>)
+                </div>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress"></div>
+            </div>
+
+            <form id="quiz-form">
+                <!-- Lecture L-01 -->
+                <div class="lecture-section">
+                    <div class="lecture-title">Lecture L-01: Pre-Retirement – An Overview</div>
+
+                    <div class="question">
+                        <div class="question-text">1. What is the statutory retirement age for federal civil servants in Nigeria?</div>
+                        <div class="options">
+                            <div class="option"><input type="radio" name="q1" value="A" id="q1a"><label for="q1a">A. 55 years or 30 years of service</label></div>
+                            <div class="option"><input type="radio" name="q1" value="B" id="q1b"><label for="q1b">B. 60 years or 35 years of service</label></div>
+                            <div class="option"><input type="radio" name="q1" value="C" id="q1c"><label for="q1c">C. 65 years or 40 years of service</label></div>
+                            <div class="option"><input type="radio" name="q1" value="D" id="q1d"><label for="q1d">D. 62 years or 33 years of service</label></div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-text">2. Which of the following is NOT a challenge of retirement mentioned in the lecture?</div>
+                        <div class="options">
+                            <div class="option"><input type="radio" name="q2" value="A" id="q2a"><label for="q2a">A. Maintenance of income flow</label></div>
+                            <div class="option"><input type="radio" name="q2" value="B" id="q2b"><label for="q2b">B. Changes in technology</label></div>
+                            <div class="option"><input type="radio" name="q2" value="C" id="q2c"><label for="q2c">C. Personal health issues</label></div>
+                            <div class="option"><input type="radio" name="q2" value="D" id="q2d"><label for="q2d">D. Guaranteed salary increase</label></div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-text">3. Retirement is often mistaken as:</div>
+                        <div class="options">
+                            <div class="option"><input type="radio" name="q3" value="A" id="q3a"><label for="q3a">A. A grand beginning</label></div>
+                            <div class="option"><input type="radio" name="q3" value="B" id="q3b"><label for="q3b">B. A permanent vacation</label></div>
+                            <div class="option"><input type="radio" name="q3" value="C" id="q3c"><label for="q3c">C. A financial burden</label></div>
+                            <div class="option"><input type="radio" name="q3" value="D" id="q3d"><label for="q3d">D. A compulsory punishment</label></div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-text">4. The three R's of retirement psychology are:</div>
+                        <div class="options">
+                            <div class="option"><input type="radio" name="q4" value="A" id="q4a"><label for="q4a">A. Rest, Relax, Rejoice</label></div>
+                            <div class="option"><input type="radio" name="q4" value="B" id="q4b"><label for="q4b">B. Rediscover, Relearn, Relive</label></div>
+                            <div class="option"><input type="radio" name="q4" value="C" id="q4c"><label for="q4c">C. Reduce, Reuse, Recycle</label></div>
+                            <div class="option"><input type="radio" name="q4" value="D" id="q4d"><label for="q4d">D. Retire, Rest, Recover</label></div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-text">5. Positive-pull reasons to retire include all EXCEPT:</div>
+                        <div class="options">
+                            <div class="option"><input type="radio" name="q5" value="A" id="q5a"><label for="q5a">A. Traveling</label></div>
+                            <div class="option"><input type="radio" name="q5" value="B" id="q5b"><label for="q5b">B. Spending time with family</label></div>
+                            <div class="option"><input type="radio" name="q5" value="C" id="q5c"><label for="q5c">C. Pursuing hobbies</label></div>
+                            <div class="option"><input type="radio" name="q5" value="D" id="q5d"><label for="q5d">D. Losing self-esteem</label></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lecture L-02 -->
+                <div class="lecture-section">
+                    <div class="lecture-title">Lecture L-02: Preparing for Retirement</div>
+
+                    <div class="question">
+                        <div class="question-text">6. Which of the following is a useful tip for preparing for retirement?</div>
+                        <div class="options">
+                            <div class="option"><input type="radio" name="q6" value="A" id="q6a"><label for="q6a">A. Rely solely on children's support</label></div>
+                            <div class="option"><input type="radio" name="q6" value="B" id="q6b"><label for="q6b">B. Start a hobby early</label></div>
+                            <div class="option"><input type="radio" name="q6" value="C" id="q6c"><label for="q6c">C. Avoid saving money</label></div>
+                            <div class="option"><input type="radio" name="q6" value="D" id="q6d"><label for="q6d">D. Ignore investment opportunities</label></div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-text">7. According to the lecture, what is a BIG risk in retirement planning?</div>
+                        <div class="options">
+                            <div class="option"><input type="radio" name="q7" value="A" id="q7a"><label for="q7a">A. Investing in property</label></div>
+                            <div class="option"><input type="radio" name="q7" value="B" id="q7b"><label for="q7b">B. Banking on children's support</label></div>
+                            <div class="option"><input type="radio" name="q7" value="C" id="q7c"><label for="q7c">C. Joining cooperative societies</label></div>
+                            <div class="option"><input type="radio" name="q7" value="D" id="q7d"><label for="q7d">D. Diversifying investments</label></div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-text">8. Which biblical reference was used to warn against idleness?</div>
+                        <div class="options">
+                            <div class="option"><input type="radio" name="q8" value="A" id="q8a"><label for="q8a">A. Book of Psalms</label></div>
+                            <div class="option"><input type="radio" name="q8" value="B" id="q8b"><label for="q8b">B. Book of Proverbs</label></div>
+                            <div class="option"><input type="radio" name="q8" value="C" id="q8c"><label for="q8c">C. Book of Genesis</label></div>
+                            <div class="option"><input type="radio" name="q8" value="D" id="q8d"><label for="q8d">D. Book of Ecclesiastes</label></div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-text">9. Which of the following is NOT a type of retirement in Nigeria?</div>
+                        <div class="options">
+                            <div class="option"><input type="radio" name="q9" value="A" id="q9a"><label for="q9a">A. Compulsory retirement</label></div>
+                            <div class="option"><input type="radio" name="q9" value="B" id="q9b"><label for="q9b">B. Voluntary retirement</label></div>
+                            <div class="option"><input type="radio" name="q9" value="C" id="q9c"><label for="q9c">C. Medical retirement</label></div>
+                            <div class="option"><input type="radio" name="q9" value="D" id="q9d"><label for="q9d">D. Educational retirement</label></div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-text">10. Compulsory retirement in Nigeria occurs when:</div>
+                        <div class="options">
+                            <div class="option"><input type="radio" name="q10" value="A" id="q10a"><label for="q10a">A. An employee decides to retire early</label></div>
+                            <div class="option"><input type="radio" name="q10" value="B" id="q10b"><label for="q10b">B. An employee reaches 60 years or 35 years of service</label></div>
+                            <div class="option"><input type="radio" name="q10" value="C" id="q10c"><label for="q10c">C. An employee is dismissed for misconduct</label></div>
+                            <div class="option"><input type="radio" name="q10" value="D" id="q10d"><label for="q10d">D. An employee relocates abroad</label></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lecture L-03 -->
+                <div class="lecture-section">
+                    <div class="lecture-title">Lecture L-03: Retirement Planning</div>
+
+                    <div class="question">
+                        <div class="question-text">11. Retirement planning is defined as:</div>
+                        <div class="options">
+                            <div class="option"><input type="radio" name="q11" value="A" id="q11a"><label for="q11a">A. Identifying retirement income goals and steps to achieve them</label></div>
+                            <div class="option"><input type="radio" name="q11" value="B" id="q11b"><label for="q11b">B. Spending all savings before retirement</label></div>
+                            <div class="option"><input type="radio" name="q11" value="C" id="q11c"><label for="q11c">C. Avoiding pension contributions</label></div>
+                            <div class="option"><input type="radio" name="q11" value="D" id="q11d"><label for="q11d">D. Relying on family support</label></div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-text">12. When is the best time to begin planning for retirement?</div>
+                        <div class="options">
+                            <div class="option"><input type="radio" name="q12" value="A" id="q12a"><label for="q12a">A. At age 50</label></div>
+                            <div class="option"><input type="radio" name="q12" value="B" id="q12b"><label for="q12b">B. At age 40</label></div>
+                            <div class="option"><input type="radio" name="q12" value="C" id="q12c"><label for="q12c">C. Right now</label></div>
+                            <div class="option"><input type="radio" name="q12" value="D" id="q12d"><label for="q12d">D. After retirement</label></div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-text">13. Which of the following is NOT a retirement planning mistake?</div>
+                        <div class="options">
+                            <div class="option"><input type="radio" name="q13" value="A" id="q13a"><label for="q13a">A. Underestimating inflation</label></div>
+                            <div class="option"><input type="radio" name="q13" value="B" id="q13b"><label for="q13b">B. Overestimating investment return</label></div>
+                            <div class="option"><input type="radio" name="q13" value="C" id="q13c"><label for="q13c">C. Assuming retirement is far away</label></div>
+                            <div class="option"><input type="radio" name="q13" value="D" id="q13d"><label for="q13d">D. Diversifying investments</label></div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-text">14. Which of the following is a financial question to ask yourself about retirement?</div>
+                        <div class="options">
+                            <div class="option"><input type="radio" name="q14" value="A" id="q14a"><label for="q14a">A. How much money will I need to retire comfortably?</label></div>
+                            <div class="option"><input type="radio" name="q14" value="B" id="q14b"><label for="q14b">B. Who will be my friends in retirement?</label></div>
+                            <div class="option"><input type="radio" name="q14" value="C" id="q14c"><label for="q14c">C. What hobbies will I pursue?</label></div>
+                            <div class="option"><input type="radio" name="q14" value="D" id="q14d"><label for="q14d">D. Where will I volunteer?</label></div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-text">15. Diversification in retirement planning means:</div>
+                        <div class="options">
+                            <div class="option"><input type="radio" name="q15" value="A" id="q15a"><label for="q15a">A. Putting all money in one investment</label></div>
+                            <div class="option"><input type="radio" name="q15" value="B" id="q15b"><label for="q15b">B. Spreading investments across different asset classes</label></div>
+                            <div class="option"><input type="radio" name="q15" value="C" id="q15c"><label for="q15c">C. Avoiding investments altogether</label></div>
+                            <div class="option"><input type="radio" name="q15" value="D" id="q15d"><label for="q15d">D. Relying only on pension funds</label></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lecture L-04 -->
+                <div class="lecture-section">
+                    <div class="lecture-title">Lecture L-04: Understanding Personal Financial Planning</div>
+
+                    <div class="question">
+                        <div class="question-text">16. Personal financial planning involves asking which of the following questions?</div>
+                        <div class="options">
+                            <div class="option"><input type="radio" name="q16" value="A" id="q16a"><label for="q16a">A. Where am I now financially?</label></div>
+                            <div class="option"><input type="radio" name="q16" value="B" id="q16b"><label for="q16b">B. Who will I depend on?</label></div>
+                            <div class="option"><input type="radio" name="q16" value="C" id="q16c"><label for="q16c">C. What hobbies should I pursue?</label></div>
+                            <div class="option"><input type="radio" name="q16" value="D" id="q16d"><label for="q16d">D. When will I retire?</label></div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-text">17. Which of the following is NOT a reason for personal financial planning?</div>
+                        <div class="options">
+                            <div class="option"><input type="radio" name="q17" value="A" id="q17a"><label for="q17a">A. Control of financial future</label></div>
+                            <div class="option"><input type="radio" name="q17" value="B" id="q17b"><label for="q17b">B. Monitoring financial condition</label></div>
+                            <div class="option"><input type="radio" name="q17" value="C" id="q17c"><label for="q17c">C. Making rational decisions</label></div>
+                            <div class="option"><input type="radio" name="q17" value="D" id="q17d"><label for="q17d">D. Ignoring financial opportunities</label></div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-text">18. Which habit guarantees success in personal financial planning?</div>
+                        <div class="options">
+                            <div class="option"><input type="radio" name="q18" value="A" id="q18a"><label for="q18a">A. Habitually saving and investing</label></div>
+                            <div class="option"><input type="radio" name="q18" value="B" id="q18b"><label for="q18b">B. Spending without tracking</label></div>
+                            <div class="option"><input type="radio" name="q18" value="C" id="q18c"><label for="q18c">C. Avoiding financial self-assessment</label></div>
+                            <div class="option"><input type="radio" name="q18" value="D" id="q18d"><label for="q18d">D. Depending on luck</label></div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-text">19. The main goal of personal financial planning is:</div>
+                        <div class="options">
+                            <div class="option"><input type="radio" name="q19" value="A" id="q19a"><label for="q19a">A. To meet life goals through controlled income, expenses, and investments</label></div>
+                            <div class="option"><input type="radio" name="q19" value="B" id="q19b"><label for="q19b">B. To spend all income immediately</label></div>
+                            <div class="option"><input type="radio" name="q19" value="C" id="q19c"><label for="q19c">C. To avoid budgeting</label></div>
+                            <div class="option"><input type="radio" name="q19" value="D" id="q19d"><label for="q19d">D. To rely on children's support</label></div>
